@@ -1,6 +1,0 @@
-name = "mixtra"
-tags = ["Minimal"]
-features = ["Responsive", "Customization"]
-
-[author]
-  name = "kyrolyte"
