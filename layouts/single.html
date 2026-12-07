@@ -1,0 +1,135 @@
+{{- define "main" -}}
+{{- $cfg := site.Params.lytemint -}}
+{{- if $cfg.showBreadcrumbs | default true -}}
+  {{- partial "breadcrumbs.html" . -}}
+{{- end -}}
+
+{{- $rawContent := .Content -}}
+{{- $bodyContent := $rawContent -}}
+{{- $leadingH1 := findRE `(?s)^\s*<h1[^>]*>.*?</h1>` $rawContent 1 -}}
+{{- $displayTitle := .Params.displayTitle | default .Title -}}
+{{- if gt (len $leadingH1) 0 -}}
+  {{- $h1Html := index $leadingH1 0 -}}
+  {{- if not .Params.displayTitle -}}
+    {{- $extracted := $h1Html | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- if $extracted -}}
+      {{- $displayTitle = $extracted -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $bodyContent = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>\s*` "" $rawContent -}}
+{{- end -}}
+
+{{- $isScripture := or (.Params.scripture | default false) (and (ne (.Params.scripture | default true) false) (eq .Section "bible")) -}}
+{{- $showLayoutToggle := and ($cfg.showLayoutToggle | default true) (or $isScripture (.Params.layoutToggle | default false)) -}}
+
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := and ($cfg.showToc | default true) (ne (.Params.toc | default true) false) (gt (len ($toc | plainify | strings.TrimSpace)) 0) -}}
+{{- $siblings := .CurrentSection.RegularPages.ByWeight -}}
+{{- $showSiblingPills := and (gt (len $siblings) 1) (le (len $siblings) 150) -}}
+{{- $hasSidebar := or $hasToc $showSiblingPills .Params.edition .Params.author .Params.year .Params.license -}}
+
+{{- $badge := .Params.edition -}}
+{{- if not $badge -}}
+  {{- if and .Parent .Parent.Parent (ne .Parent.Parent.Kind "home") -}}
+    {{- $badge = .Parent.Parent.Title -}}
+  {{- else if and .Parent (ne .Parent.Kind "home") -}}
+    {{- $badge = .Parent.Title -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="reading-layout{{ if $hasSidebar }} reading-layout--with-sidebar{{ end }}">
+  <article class="chapter-article">
+    <header class="chapter-header">
+      {{- with $badge }}
+      <span class="edition-badge">{{ . }}</span>
+      {{- end }}
+      <h1 class="chapter-title">{{ $displayTitle }}</h1>
+
+      <div class="chapter-meta-row">
+        <div class="chapter-meta-stats">
+          {{- with .Params.author }}
+          <span>{{ . }}</span>
+          <span aria-hidden="true">&middot;</span>
+          {{- end }}
+          {{- if $cfg.showReadingTime | default true }}
+          <span>~{{ .ReadingTime }} min read</span>
+          {{- end }}
+          {{- if $cfg.showWordCount | default true }}
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ .WordCount }} words</span>
+          {{- end }}
+        </div>
+
+        {{- if $showLayoutToggle }}
+        <div class="control-group" role="group" aria-label="Text layout mode">
+          <button type="button" class="control-btn" data-layout-set="paragraph" aria-pressed="true">Paragraph</button>
+          <button type="button" class="control-btn" data-layout-set="verse" aria-pressed="false">Verse-by-Verse</button>
+        </div>
+        {{- end }}
+      </div>
+    </header>
+
+    {{- with .Params.editorialNote }}
+    <div class="editorial-note" role="note">
+      {{ . | markdownify }}
+    </div>
+    {{- end }}
+
+    <div id="reading-body" class="reading-body{{ if $isScripture }} scripture-body{{ end }}"{{ if $showLayoutToggle }} data-layout="paragraph"{{ end }}>
+      {{ $bodyContent | safeHTML }}
+    </div>
+
+    {{- partial "chapter-nav.html" . -}}
+  </article>
+
+  {{- if $hasSidebar }}
+  <aside class="reading-sidebar" aria-label="Outline and edition details">
+    {{- if $hasToc }}
+    <div class="sidebar-block">
+      <h2 class="sidebar-heading">On This Page</h2>
+      <nav class="toc-nav" aria-label="Table of contents">
+        {{ $toc }}
+      </nav>
+    </div>
+    {{- end }}
+
+    {{- if $showSiblingPills }}
+    <div class="sidebar-block">
+      <h2 class="sidebar-heading">{{ .CurrentSection.LinkTitle | default .CurrentSection.Title }}</h2>
+      <div class="sidebar-chapters">
+        {{- range $siblings }}
+        <a href="{{ .RelPermalink }}" class="sidebar-chapter-pill"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }} aria-label="{{ .Title }}">{{ .LinkTitle | default .Title }}</a>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+
+    <div class="sidebar-block">
+      <h2 class="sidebar-heading">Edition Details</h2>
+      <dl class="sidebar-meta-list">
+        {{- if .Section }}
+        <dt>Collection</dt>
+        <dd>{{ .Section | title }}</dd>
+        {{- end }}
+        {{- with $badge }}
+        <dt>Work / Edition</dt>
+        <dd>{{ . }}</dd>
+        {{- end }}
+        {{- with .Params.author }}
+        <dt>Author</dt>
+        <dd>{{ . }}</dd>
+        {{- end }}
+        {{- with .Params.year }}
+        <dt>Date / Edition</dt>
+        <dd>{{ . }}</dd>
+        {{- end }}
+        {{- with .Params.license }}
+        <dt>License</dt>
+        <dd>{{ . }}</dd>
+        {{- end }}
+      </dl>
+    </div>
+  </aside>
+  {{- end }}
+</div>
+{{- end -}}

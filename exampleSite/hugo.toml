@@ -1,0 +1,55 @@
+baseURL = "https://example.org/"
+locale = "en-us"
+title = "Verbum Archive"
+theme = "lytemint"
+enableRobotsTXT = true
+
+disableKinds = ["taxonomy", "term"]
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Bible"
+    url = "/bible/"
+    weight = 2
+  [[menu.main]]
+    name = "Commentaries"
+    url = "/commentaries/"
+    weight = 3
+  [[menu.main]]
+    name = "Creeds"
+    url = "/creeds/"
+    weight = 4
+
+[params]
+  description = "An ad-free, high-accessibility static digital archive for historical scriptures, patristic writings, and classical commentaries."
+  footerNote = "An open, static-first editorial archive for historical religious texts. Zero tracking, zero advertising, built for WCAG AAA readability."
+  footerBadges = ["CC0 / Public Domain Architecture", "WCAG AAA Contrast", "Static HTML · Zero Bloat"]
+
+  [params.lytemint]
+    defaultTheme = "light"
+    showThemeToggle = true
+    showFontSizeControls = true
+    showLayoutToggle = true
+
+    [params.lytemint.sitemap]
+      enableIndex = true
+      splitBySubsection = true
+      maxUrls = 25000
+
+    [params.lytemint.ai]
+      enableLlmsTxt = true

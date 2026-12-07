@@ -1,0 +1,11 @@
+name = "Lytemint"
+license = "MIT"
+licenselink = "https://github.com/dylanhernandez/lytemint/blob/main/LICENSE"
+description = "A minimal, WCAG AAA accessible Hugo theme for archived scriptures, commentaries, and historical works at 100,000+ page scale."
+homepage = "https://github.com/dylanhernandez/lytemint"
+tags = ["minimal", "archive", "scripture", "accessibility", "seo", "performance"]
+features = ["wcag-aaa", "light-sepia-dark", "multi-sitemap", "llms-txt", "responsive", "zero-bloat"]
+min_version = "0.146.0"
+
+[author]
+  name = "kyrolyte"

@@ -1,0 +1,52 @@
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      footnote = true
+      typographer = true
+      table = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[services]
+  [services.rss]
+    limit = 20
+
+[pagination]
+  pagerSize = 50
+
+[params.lytemint]
+  defaultTheme = "light"
+  showThemeToggle = true
+  showFontSizeControls = true
+  showLayoutToggle = true
+  showReadingTime = true
+  showWordCount = true
+  showBreadcrumbs = true
+  showToc = true
+  showChapterNav = true
+  inlineCSS = false
+
+  [params.lytemint.fonts]
+    provider = "google"
+    googleUrl = "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+
+  [params.lytemint.sitemap]
+    enableIndex = true
+    splitBySubsection = true
+    maxUrls = 25000
+
+  [params.lytemint.ai]
+    enableLlmsTxt = true

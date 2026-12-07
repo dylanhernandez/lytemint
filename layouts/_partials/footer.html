@@ -1,0 +1,28 @@
+{{- $cfg := site.Params.lytemint -}}
+{{- $badges := site.Params.footerBadges | default (slice "Public Domain Architecture" "WCAG AAA Contrast" "Static HTML · Zero Bloat") -}}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand">{{ site.Title }}</p>
+      {{- with site.Params.footerNote | default site.Params.description }}
+      <p class="footer-desc">{{ . }}</p>
+      {{- end }}
+      <div class="footer-links">
+        <a href="{{ "sitemap.xml" | relURL }}">Sitemap Index</a>
+        {{- if $cfg.ai.enableLlmsTxt | default true }}
+        <a href="{{ "llms.txt" | relURL }}">llms.txt</a>
+        {{- end }}
+        {{- with site.Copyright }}
+        <span>{{ . }}</span>
+        {{- end }}
+      </div>
+    </div>
+    {{- if $badges }}
+    <div class="footer-badges" aria-label="Standards and licensing">
+      {{- range $badges }}
+      <span class="badge-pill">{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</footer>

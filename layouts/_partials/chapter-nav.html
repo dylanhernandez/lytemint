@@ -1,0 +1,35 @@
+{{- if site.Params.lytemint.showChapterNav | default true -}}
+  {{- $siblings := .CurrentSection.RegularPages.ByWeight -}}
+  {{- if gt (len $siblings) 1 -}}
+    {{- $currentIdx := -1 -}}
+    {{- range $i, $p := $siblings -}}
+      {{- if eq $p.RelPermalink $.RelPermalink -}}
+        {{- $currentIdx = $i -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $prev := false -}}
+    {{- $next := false -}}
+    {{- if gt $currentIdx 0 -}}
+      {{- $prev = index $siblings (sub $currentIdx 1) -}}
+    {{- end -}}
+    {{- if and (ge $currentIdx 0) (lt (add $currentIdx 1) (len $siblings)) -}}
+      {{- $next = index $siblings (add $currentIdx 1) -}}
+    {{- end -}}
+    {{- if or $prev $next }}
+<nav class="chapter-pagination" aria-label="Chapter navigation">
+  {{- with $prev }}
+  <a href="{{ .RelPermalink }}" class="page-nav-btn" rel="prev">
+    <span class="page-nav-label">&larr; Previous</span>
+    <span class="page-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a href="{{ .RelPermalink }}" class="page-nav-btn page-nav-btn--next" rel="next">
+    <span class="page-nav-label">Next &rarr;</span>
+    <span class="page-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

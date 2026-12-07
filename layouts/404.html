@@ -1,0 +1,15 @@
+{{- define "main" -}}
+<section class="error-404" aria-labelledby="error-heading">
+  <p class="eyebrow">404 &middot; Page Not Found</p>
+  <h1 id="error-heading" class="chapter-title">The requested work could not be located.</h1>
+  <p class="chapter-subtitle">
+    This passage or document may have moved, or the address may contain a typographical error.
+  </p>
+  <div class="error-404-links">
+    <a href="{{ site.Home.RelPermalink }}" class="btn-primary">Return Home</a>
+    {{- range site.Sections.ByWeight }}
+    <a href="{{ .RelPermalink }}" class="btn-secondary">{{ .LinkTitle | default .Title }}</a>
+    {{- end }}
+  </div>
+</section>
+{{- end -}}

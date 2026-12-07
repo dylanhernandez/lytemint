@@ -1,0 +1,12 @@
+{{- $fonts := site.Params.lytemint.fonts -}}
+{{- $provider := $fonts.provider | default "google" -}}
+{{- if eq $provider "google" -}}
+  {{- $url := $fonts.googleUrl | default "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ $url }}" rel="stylesheet">
+{{- else if eq $provider "self" -}}
+  {{- with $fonts.selfCssUrl }}
+<link rel="stylesheet" href="{{ . | relURL }}">
+  {{- end -}}
+{{- end -}}

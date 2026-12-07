@@ -1,0 +1,125 @@
+{{- define "main" -}}
+{{- $hero := .Params.hero -}}
+{{- $eyebrow := ($hero.eyebrow | default "Public-Domain Digital Library · Static Archive") -}}
+{{- $headline := ($hero.title | default .Title) -}}
+{{- $lead := ($hero.lead | default (.Description | default site.Params.description)) -}}
+
+<section class="hero" aria-labelledby="home-heading">
+  <p class="eyebrow">{{ $eyebrow }}</p>
+  <h1 id="home-heading" class="hero-title">{{ $headline }}</h1>
+  {{- with $lead }}
+  <p class="hero-lead">{{ . }}</p>
+  {{- end }}
+
+  <form id="quick-jump-form" class="quick-jump-form" role="search" aria-label="Quick passage or collection lookup">
+    <label for="passage-input" class="sr-only">Jump to a collection, work, or passage</label>
+    <input
+      id="passage-input"
+      type="search"
+      class="quick-jump-input"
+      list="passage-suggestions"
+      placeholder="{{ $hero.searchPlaceholder | default "Jump to passage or work (e.g., John 3, Psalms, Matthew Henry)…" }}"
+      autocomplete="off"
+    >
+    <datalist id="passage-suggestions">
+      {{- range .Params.quickLinks -}}
+      <option value="{{ .label }}" data-url="{{ .url | relLangURL }}"></option>
+      {{- end -}}
+      {{- range site.Sections.ByWeight -}}
+      <option value="{{ .LinkTitle | default .Title }}" data-url="{{ .RelPermalink }}"></option>
+        {{- range .Sections.ByWeight -}}
+        <option value="{{ .LinkTitle | default .Title }}" data-url="{{ .RelPermalink }}"></option>
+        {{- end -}}
+      {{- end -}}
+    </datalist>
+    <button type="submit" class="btn-primary">
+      <span>Read Passage</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+  </form>
+
+  {{- with .Params.quickLinks }}
+  <div class="quick-chips">
+    <span>Quick access:</span>
+    {{- range . }}
+    <a href="{{ .url | relLangURL }}" class="chip-link">{{ .label }}</a>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
+
+{{- $sections := site.Sections.ByWeight -}}
+{{- if gt (len $sections) 0 }}
+<section class="collections-section" aria-labelledby="collections-heading">
+  <div class="section-header">
+    <h2 id="collections-heading" class="section-title">{{ .Params.collectionsTitle | default "Curated Collections" }}</h2>
+    <p class="section-subtitle">{{ .Params.collectionsSubtitle | default "Structured for static-site generation (zero database latency)" }}</p>
+  </div>
+
+  <div class="collections-grid">
+    {{- range $idx, $sec := $sections }}
+    <article class="collection-card">
+      <p class="card-meta">{{ $sec.Params.meta | default (printf "Collection %02d" (add $idx 1)) }}</p>
+      <h3 class="card-title"><a href="{{ $sec.RelPermalink }}">{{ $sec.LinkTitle | default $sec.Title }}</a></h3>
+      {{- with $sec.Description }}
+      <p class="card-desc">{{ . }}</p>
+      {{- end }}
+
+      {{- $children := $sec.Sections.ByWeight -}}
+      {{- if eq (len $children) 0 -}}
+        {{- $children = $sec.RegularPages.ByWeight -}}
+      {{- end -}}
+      {{- if gt (len $children) 0 }}
+      <ul class="card-list">
+        {{- range first 5 $children }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}</a>
+          {{- with .Params.year }}
+          <span class="edition-year">{{ . }}</span>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+
+      <a href="{{ $sec.RelPermalink }}" class="card-action">
+        <span>Explore {{ $sec.LinkTitle | default $sec.Title }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with .Params.featured }}
+<aside class="featured-passage" aria-labelledby="featured-heading">
+  <div>
+    <p class="eyebrow" id="featured-heading">{{ .eyebrow | default "Featured Passage" }}</p>
+    {{- with .quote }}
+    <blockquote class="featured-quote">&ldquo;{{ . }}&rdquo;</blockquote>
+    {{- end }}
+    {{- with .citation }}
+    <p class="featured-citation">{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- with .url }}
+  <div>
+    <a href="{{ . | relLangURL }}" class="btn-secondary">
+      <span>{{ $.Params.featured.cta | default "Read Passage" }}</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+  {{- end }}
+</aside>
+{{- end }}
+
+{{- with .Content }}
+<section class="reading-body" style="margin-top: 3rem;">
+  {{ . }}
+</section>
+{{- end }}
+{{- end -}}

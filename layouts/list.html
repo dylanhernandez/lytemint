@@ -1,0 +1,128 @@
+{{- define "main" -}}
+{{- if site.Params.lytemint.showBreadcrumbs | default true -}}
+  {{- partial "breadcrumbs.html" . -}}
+{{- end -}}
+
+{{- $rawContent := .Content -}}
+{{- $bodyContent := $rawContent -}}
+{{- $leadingH1 := findRE `(?s)^\s*<h1[^>]*>.*?</h1>` $rawContent 1 -}}
+{{- $displayTitle := .Params.displayTitle | default .Title -}}
+{{- if gt (len $leadingH1) 0 -}}
+  {{- $h1Html := index $leadingH1 0 -}}
+  {{- if not .Params.displayTitle -}}
+    {{- $extracted := $h1Html | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- if $extracted -}}
+      {{- $displayTitle = $extracted -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $bodyContent = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>\s*` "" $rawContent -}}
+{{- end -}}
+
+<header class="list-header">
+  {{- with .Params.meta }}
+  <p class="eyebrow">{{ . }}</p>
+  {{- end }}
+  <h1 class="chapter-title">{{ $displayTitle }}</h1>
+  {{- with .Description }}
+  <p class="chapter-subtitle">{{ . }}</p>
+  {{- end }}
+</header>
+
+{{- if $bodyContent }}
+<div class="list-intro reading-body">
+  {{ $bodyContent | safeHTML }}
+</div>
+{{- end }}
+
+{{- $subSections := .Sections.ByWeight -}}
+{{- if gt (len $subSections) 0 -}}
+  {{- $hasGrandchildren := false -}}
+  {{- range $subSections -}}
+    {{- if gt (len .Sections) 0 -}}
+      {{- $hasGrandchildren = true -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if or $hasGrandchildren (eq .Params.listStyle "cards") }}
+  <div class="collections-grid">
+    {{- range $subSections }}
+    <article class="collection-card">
+      {{- with .Params.year }}
+      <p class="card-meta">{{ . }}</p>
+      {{- end }}
+      <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{- with .Description }}
+      <p class="card-desc">{{ . }}</p>
+      {{- end }}
+      <a href="{{ .RelPermalink }}" class="card-action">
+        <span>Open {{ .LinkTitle | default .Title }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else -}}
+    {{- $groups := slice -}}
+    {{- range $subSections -}}
+      {{- $g := .Params.group | default "" -}}
+      {{- if not (in $groups $g) -}}
+        {{- $groups = $groups | append $g -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $g := $groups }}
+    <section class="book-group">
+      {{- if ne $g "" }}
+      <h2 class="book-group-title">{{ $g }}</h2>
+      {{- end }}
+      <div class="book-grid">
+        {{- range $subSections -}}
+          {{- if eq (.Params.group | default "") $g -}}
+            {{- $count := len .RegularPages -}}
+        <a href="{{ .RelPermalink }}" class="book-card">
+          <span class="book-card-title">{{ .LinkTitle | default .Title }}</span>
+          {{- if gt $count 0 }}
+          <span class="book-card-count">{{ $count }} {{ cond (eq $count 1) "ch." "chs." }}</span>
+          {{- end }}
+        </a>
+          {{- end -}}
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  {{- end -}}
+{{- end -}}
+
+{{- $pages := .RegularPages.ByWeight -}}
+{{- if gt (len $pages) 0 -}}
+  {{- $first := index $pages 0 -}}
+  {{- $isChapters := or (eq .Params.listStyle "chapters") (and (or (eq .Section "bible") (eq .Section "commentaries")) (le (len ($first.LinkTitle | default $first.Title)) 4)) -}}
+  {{- if $isChapters }}
+  <section aria-label="Chapters">
+    <div class="chapter-grid">
+      {{- range $pages }}
+      <a href="{{ .RelPermalink }}" class="chapter-tile" aria-label="{{ .Title }}">{{ .LinkTitle | default .Title }}</a>
+      {{- end }}
+    </div>
+  </section>
+  {{- else -}}
+    {{- $paginator := .Paginate $pages -}}
+    <ul class="archive-list">
+      {{- range $paginator.Pages }}
+      <li class="archive-item">
+        <h2 class="archive-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Description }}
+        <p class="archive-item-desc">{{ . }}</p>
+        {{- end }}
+        <div class="archive-item-meta">
+          {{- with .Params.author }}{{ . }} &middot; {{ end -}}
+          {{- with .Params.year }}{{ . }} &middot; {{ end -}}
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- partial "pagination.html" . -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}

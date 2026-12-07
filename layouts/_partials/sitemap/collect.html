@@ -1,0 +1,16 @@
+{{- $pages := slice -}}
+{{- if and (not .Params.noindex) (not .Sitemap.Disable) -}}
+  {{- $pages = $pages | append . -}}
+{{- end -}}
+{{- range .RegularPages.ByWeight -}}
+  {{- if and (not .Params.noindex) (not .Sitemap.Disable) -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- range .Sections.ByWeight -}}
+  {{- $sub := partial "sitemap/collect.html" . -}}
+  {{- range $sub -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

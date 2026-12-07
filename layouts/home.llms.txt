@@ -1,0 +1,24 @@
+{{- if site.Params.lytemint.ai.enableLlmsTxt | default true -}}
+# {{ site.Title }}
+
+> {{ site.Params.description | default "A static digital archive of historical works, scriptures, and commentaries." }}
+
+## Collections & Works
+{{ range $sec := site.Sections.ByWeight }}
+### {{ $sec.Title }}
+- Index: {{ $sec.Permalink }}
+{{- with $sec.Description }}
+- Summary: {{ . | plainify }}
+{{- end }}
+{{- range $work := $sec.Sections.ByWeight }}
+- [{{ $work.Title }}]({{ $work.Permalink }}){{- with $work.Description }}: {{ . | plainify }}{{- end }}
+{{- end }}
+{{- range $page := $sec.RegularPages.ByWeight | first 10 }}
+- [{{ $page.Title }}]({{ $page.Permalink }})
+{{- end }}
+{{ end }}
+## Machine-Readable Indexes
+
+- Sitemap Index: {{ "sitemap.xml" | absURL }}
+- Robots Policy: {{ "robots.txt" | absURL }}
+{{- end -}}

@@ -1,0 +1,2 @@
+{{- $n := .Get "n" | default (.Get 0) -}}
+<span class="verse-unit"{{ with $n }} id="v{{ . }}"{{ end }}><span class="verse-num" aria-label="Verse {{ $n }}">{{ $n }}</span><span>{{ .Inner | markdownify }}</span></span>

@@ -1,0 +1,95 @@
+{{- $cfg := site.Params.lytemint.sitemap -}}
+{{- $enableIndex := $cfg.enableIndex | default true -}}
+{{- $splitBySubsection := $cfg.splitBySubsection | default true -}}
+{{- $maxUrls := int ($cfg.maxUrls | default 25000) -}}
+{{- if lt $maxUrls 1 -}}{{- $maxUrls = 25000 -}}{{- end -}}
+{{- if gt $maxUrls 50000 -}}{{- $maxUrls = 50000 -}}{{- end -}}
+
+{{- if not $enableIndex -}}
+  {{- $all := slice -}}
+  {{- range where .Data.Pages ".Params.noindex" "ne" true -}}
+    {{- if not .Sitemap.Disable -}}
+      {{- $all = $all | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- partial "sitemap/urlset.xml" (first $maxUrls $all) | safeHTML -}}
+{{- else -}}
+  {{- $groups := slice -}}
+  {{- $core := slice -}}
+  {{- if and (not site.Home.Params.noindex) (not site.Home.Sitemap.Disable) -}}
+    {{- $core = $core | append site.Home -}}
+  {{- end -}}
+  {{- range site.Home.RegularPages.ByWeight -}}
+    {{- if and (not .Params.noindex) (not .Sitemap.Disable) -}}
+      {{- $core = $core | append . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- range $sec := site.Sections.ByWeight -}}
+    {{- if and $splitBySubsection (gt (len $sec.Sections) 0) -}}
+      {{- if and (not $sec.Params.noindex) (not $sec.Sitemap.Disable) -}}
+        {{- $core = $core | append $sec -}}
+      {{- end -}}
+      {{- range $sec.RegularPages.ByWeight -}}
+        {{- if and (not .Params.noindex) (not .Sitemap.Disable) -}}
+          {{- $core = $core | append . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- range $work := $sec.Sections.ByWeight -}}
+        {{- $workPages := partial "sitemap/collect.html" $work -}}
+        {{- if gt (len $workPages) 0 -}}
+          {{- $slug := replaceRE "^/|/$" "" $work.RelPermalink | replaceRE "/" "-" | urlize -}}
+          {{- $groups = $groups | append (dict "slug" $slug "pages" $workPages) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $secPages := partial "sitemap/collect.html" $sec -}}
+      {{- if gt (len $secPages) 0 -}}
+        {{- $slug := replaceRE "^/|/$" "" $sec.RelPermalink | replaceRE "/" "-" | urlize -}}
+        {{- $groups = $groups | append (dict "slug" $slug "pages" $secPages) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $core) 0 -}}
+    {{- $groups = slice (dict "slug" "core" "pages" $core) | append $groups -}}
+  {{- end -}}
+
+  {{- $entries := slice -}}
+  {{- range $grp := $groups -}}
+    {{- $pages := $grp.pages -}}
+    {{- $total := len $pages -}}
+    {{- $numChunks := div (add $total (sub $maxUrls 1)) $maxUrls -}}
+    {{- range $chunkIdx := seq 0 (sub $numChunks 1) -}}
+      {{- $offset := mul $chunkIdx $maxUrls -}}
+      {{- $chunk := $pages | after $offset | first $maxUrls -}}
+      {{- $path := printf "sitemaps/%s.xml" $grp.slug -}}
+      {{- if gt $numChunks 1 -}}
+        {{- $path = printf "sitemaps/%s-%d.xml" $grp.slug (add $chunkIdx 1) -}}
+      {{- end -}}
+      {{- $xml := partial "sitemap/urlset.xml" $chunk -}}
+      {{- $res := resources.FromString $path $xml -}}
+      {{- $res.Publish -}}
+      {{- $latest := false -}}
+      {{- range $chunk -}}
+        {{- if not .Lastmod.IsZero -}}
+          {{- if or (not $latest) (.Lastmod.After $latest) -}}
+            {{- $latest = .Lastmod -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $entries = $entries | append (dict "loc" $res.Permalink "lastmod" $latest) -}}
+    {{- end -}}
+  {{- end -}}
+{{- printf `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range $entries }}
+  <sitemap>
+    <loc>{{ .loc }}</loc>
+    {{- with .lastmod }}
+    <lastmod>{{ .Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+  </sitemap>
+  {{- end }}
+</sitemapindex>
+{{- end -}}

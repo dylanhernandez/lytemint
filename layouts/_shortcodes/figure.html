@@ -1,0 +1,6 @@
+<figure class="reading-figure">
+  <img src="{{ .Get "src" | safeURL }}" alt="{{ .Get "alt" | default "" }}" loading="lazy" decoding="async">
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
