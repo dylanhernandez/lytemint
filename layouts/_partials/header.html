@@ -1,22 +1,76 @@
 {{- $cfg := site.Params.lytemint -}}
 {{- $page := . -}}
+{{- $logo := dict -}}
+{{- with $cfg.logo -}}{{- $logo = . -}}{{- end -}}
+{{- $showTitle := true -}}
+{{- if isset $logo "showtitle" -}}{{- $showTitle = $logo.showtitle -}}{{- end -}}
+{{- $showMark := true -}}
+{{- if isset $logo "showmark" -}}{{- $showMark = $logo.showmark -}}{{- end -}}
+{{- $logoSrc := $logo.src | default "" -}}
+{{- $logoW := int ($logo.width | default 0) -}}
+{{- $logoH := int ($logo.height | default 0) -}}
+
+{{- $logoUrl := "" -}}
+{{- $imgW := 0 -}}
+{{- $imgH := 0 -}}
+{{- with $logoSrc -}}
+  {{- if or (hasPrefix . "http://") (hasPrefix . "https://") -}}
+    {{- $logoUrl = . -}}
+  {{- else -}}
+    {{- $clean := strings.TrimPrefix "/" . -}}
+    {{- with resources.Get $clean -}}
+      {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+        {{- $imgW = .Width -}}
+        {{- $imgH = .Height -}}
+      {{- end -}}
+      {{- $res := . | fingerprint -}}
+      {{- $logoUrl = $res.RelPermalink -}}
+    {{- else -}}
+      {{- $logoUrl = . | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $renderTitle := or $showTitle (not $logoUrl) -}}
+{{- $renderMark := and (not $logoUrl) $showMark -}}
+{{- $logoAlt := $logo.alt | default "" -}}
+{{- if and (eq $logoAlt "") (not $renderTitle) -}}
+  {{- $logoAlt = site.Title -}}
+{{- end -}}
+
+{{- $logoStyle := "" -}}
+{{- if and (gt $logoW 0) (gt $logoH 0) -}}
+  {{- $logoStyle = printf "width: %dpx; height: %dpx;" $logoW $logoH -}}
+{{- else if gt $logoW 0 -}}
+  {{- $logoStyle = printf "width: %dpx; height: auto;" $logoW -}}
+{{- else if gt $logoH 0 -}}
+  {{- $logoStyle = printf "height: %dpx; width: auto;" $logoH -}}
+{{- end -}}
+
 <header class="site-header">
   <div class="container header-inner">
     <a href="{{ site.Home.RelPermalink }}" class="brand-link" aria-label="{{ site.Title }} — Home">
+      {{- if $logoUrl }}
+      <img class="brand-logo" src="{{ $logoUrl }}" alt="{{ $logoAlt }}"{{ if and (gt $imgW 0) (gt $imgH 0) }} width="{{ $imgW }}" height="{{ $imgH }}"{{ end }}{{ with $logoStyle }} style="{{ . | safeCSS }}"{{ end }} decoding="async">
+      {{- else if $renderMark }}
       <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
         <line x1="8.5" y1="7" x2="16" y2="7"></line>
         <line x1="8.5" y1="11" x2="14" y2="11"></line>
       </svg>
+      {{- end }}
+      {{- if $renderTitle }}
       <span>{{ site.Title }}</span>
+      {{- end }}
     </a>
 
     <nav class="primary-nav" aria-label="Primary Navigation">
       <ul>
         {{- if site.Menus.main -}}
           {{- range site.Menus.main -}}
-            {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $page.RelPermalink .URL)) -}}
+            {{- $isAnchor := in .URL "#" -}}
+            {{- $active := and (not $isAnchor) (or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $page.RelPermalink .URL))) -}}
             <li>
               <a href="{{ .URL | relLangURL }}" class="nav-link"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
             </li>
@@ -31,15 +85,5 @@
         {{- end -}}
       </ul>
     </nav>
-
-    {{- if $cfg.showThemeToggle | default true }}
-    <div class="utility-controls" role="region" aria-label="Reading display settings">
-      <div class="control-group" role="group" aria-label="Color theme">
-        <button type="button" class="control-btn" data-theme-set="light" aria-pressed="true" title="Light Archival Paper theme">Light</button>
-        <button type="button" class="control-btn" data-theme-set="sepia" aria-pressed="false" title="Warm Parchment Sepia theme">Sepia</button>
-        <button type="button" class="control-btn" data-theme-set="dark" aria-pressed="false" title="Night Ink Dark theme">Dark</button>
-      </div>
-    </div>
-    {{- end }}
   </div>
 </header>

@@ -19,18 +19,41 @@
   {{- end -}}
 <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
 {{- else -}}
+  {{- $homeLabel := site.Params.lytemint.breadcrumbHomeLabel | default "Home" -}}
+  {{- $collectionsLabel := site.Params.lytemint.breadcrumbCollectionsLabel | default "Collections" -}}
+  {{- $inCollection := and (ne .Section "") (ne .Params.showCollectionsBreadcrumb false) -}}
   {{- $crumbs := slice -}}
-  {{- range $i, $anc := .Ancestors.Reverse -}}
+  {{- $pos := 1 -}}
+  {{- $crumbs = $crumbs | append (dict
+    "@type" "ListItem"
+    "position" $pos
+    "name" $homeLabel
+    "item" site.Home.Permalink
+  ) -}}
+  {{- $pos = add $pos 1 -}}
+  {{- if $inCollection -}}
     {{- $crumbs = $crumbs | append (dict
       "@type" "ListItem"
-      "position" (add $i 1)
-      "name" ($anc.LinkTitle | default $anc.Title)
-      "item" $anc.Permalink
+      "position" $pos
+      "name" $collectionsLabel
+      "item" (printf "%s#collections" site.Home.Permalink)
     ) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- end -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $crumbs = $crumbs | append (dict
+        "@type" "ListItem"
+        "position" $pos
+        "name" (.LinkTitle | default .Title)
+        "item" .Permalink
+      ) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
   {{- end -}}
   {{- $crumbs = $crumbs | append (dict
     "@type" "ListItem"
-    "position" (add (len .Ancestors) 1)
+    "position" $pos
     "name" (.LinkTitle | default .Title)
     "item" .Permalink
   ) -}}
@@ -54,7 +77,8 @@
       {{- $doc = merge $doc (dict "description" .) -}}
     {{- end -}}
     {{- with .Parent -}}
-      {{- $doc = merge $doc (dict "isPartOf" (dict "@type" "CollectionPage" "name" .Title "url" .Permalink)) -}}
+      {{- $parentType := cond .IsHome "WebSite" "CollectionPage" -}}
+      {{- $doc = merge $doc (dict "isPartOf" (dict "@type" $parentType "name" .Title "url" .Permalink)) -}}
     {{- end -}}
     {{- with .Params.author -}}
       {{- $doc = merge $doc (dict "author" (dict "@type" "Person" "name" .)) -}}

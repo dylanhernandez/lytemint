@@ -1,5 +1,4 @@
 {{- $cfg := site.Params.lytemint -}}
-{{- $defaultTheme := $cfg.defaultTheme | default "light" -}}
 {{- $title := site.Title -}}
 {{- if not .IsHome -}}
   {{- if in .Title site.Title -}}
@@ -44,10 +43,6 @@
 
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 {{- partialCached "head-fonts.html" . -}}
-
-<script>
-(function(){try{var r=document.documentElement,t=localStorage.getItem('lytemint_theme'),d='{{ $defaultTheme }}';if(!t&&d==='system'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}if(t==='light'||t==='sepia'||t==='dark')r.setAttribute('data-theme',t);}catch(_){}})();
-</script>
 
 {{- $css := resources.Get "css/main.css" | minify -}}
 {{- if $cfg.inlineCSS }}

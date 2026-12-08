@@ -1,6 +1,6 @@
 baseURL = "https://example.org/"
 locale = "en-us"
-title = "Verbum Archive"
+title = "LyteMint"
 theme = "lytemint"
 enableRobotsTXT = true
 
@@ -19,25 +19,23 @@ disableKinds = ["taxonomy", "term"]
 
 [menu]
   [[menu.main]]
-    name = "Bible"
-    url = "/bible/"
+    name = "About"
+    url = "/about/"
     weight = 1
   [[menu.main]]
-    name = "Commentaries"
-    url = "/commentaries/"
+    name = "Collections"
+    url = "/#collections"
     weight = 2
-  [[menu.main]]
-    name = "Creeds"
-    url = "/creeds/"
-    weight = 3
 
 [params]
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   footerNote = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
 
   [params.lytemint]
-    defaultTheme = "light"
-    showThemeToggle = true
+    [params.lytemint.logo]
+      src = "" # set to an asset path or URL to display an image logo
+      showTitle = true
+      showMark = false
 
     [params.lytemint.sitemap]
       enableIndex = true

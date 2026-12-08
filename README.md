@@ -4,7 +4,7 @@
 
 ## Key Features
 
-- **WCAG AAA Contrast & Archival Themes**: Light (`#FAF9F6`), Sepia (`#F4ECD8`), and Dark (`#141413`) palettes with >= 7:1 body contrast and instant anti-FOUC initialization.
+- **WCAG AAA Contrast & Light Archival Palette**: Archival Paper (`#FAF9F6`) theme with >= 7:1 body contrast and zero client-side JavaScript.
 - **Readable Typography**: Merriweather serif (`65ch` measure) for long-form reading paired with native system sans-serif for navigation and metadata.
 - **Scripture & Commentary Ready**:
   - Automatic leading `<h1>` hoisting so Markdown files beginning with `# Chapter Title` never produce duplicate `<h1>` elements.
@@ -49,4 +49,4 @@ hugo --source exampleSite --themesDir ../..
 
 ## Configuration
 
-See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `defaultTheme`, `inlineCSS`, `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.
+See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `inlineCSS`, `logo` (`src`, `alt`, `width`, `height`, `showTitle`, `showMark`), `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.

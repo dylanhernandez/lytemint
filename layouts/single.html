@@ -94,6 +94,7 @@
     </div>
     {{- end }}
 
+    {{- if or .Section $badge .Params.author .Params.year .Params.license }}
     <div class="sidebar-block">
       <h2 class="sidebar-heading">Edition Details</h2>
       <dl class="sidebar-meta-list">
@@ -119,6 +120,7 @@
         {{- end }}
       </dl>
     </div>
+    {{- end }}
   </aside>
   {{- end }}
 </div>

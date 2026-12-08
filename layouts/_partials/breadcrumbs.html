@@ -1,10 +1,23 @@
 {{- if not .IsHome -}}
+  {{- $homeLabel := site.Params.lytemint.breadcrumbHomeLabel | default "Home" -}}
+  {{- $collectionsLabel := site.Params.lytemint.breadcrumbCollectionsLabel | default "Collections" -}}
+  {{- $inCollection := and (ne .Section "") (ne .Params.showCollectionsBreadcrumb false) -}}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
+    <li>
+      <a href="{{ site.Home.RelPermalink }}" class="breadcrumb-link">{{ $homeLabel }}</a>
+    </li>
+    {{- if $inCollection }}
+    <li>
+      <a href="{{ printf "%s#collections" site.Home.RelPermalink }}" class="breadcrumb-link">{{ $collectionsLabel }}</a>
+    </li>
+    {{- end }}
     {{- range .Ancestors.Reverse -}}
+      {{- if not .IsHome -}}
     <li>
       <a href="{{ .RelPermalink }}" class="breadcrumb-link">{{ .LinkTitle | default .Title }}</a>
     </li>
+      {{- end -}}
     {{- end -}}
     <li aria-current="page">{{ .LinkTitle | default .Title }}</li>
   </ol>

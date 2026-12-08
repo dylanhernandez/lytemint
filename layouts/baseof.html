@@ -1,13 +1,10 @@
-{{- $defaultTheme := site.Params.lytemint.defaultTheme | default "light" -}}
-{{- $initialTheme := cond (eq $defaultTheme "system") "light" $defaultTheme -}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale | default "en" }}" data-theme="{{ $initialTheme }}">
+<html lang="{{ site.Language.Locale | default "en" }}">
 <head>
   {{- partial "head.html" . -}}
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   {{- partial "header.html" . -}}
 
@@ -18,7 +15,5 @@
   </main>
 
   {{- partialCached "footer.html" . -}}
-
-  {{- partialCached "scripts.html" . -}}
 </body>
 </html>

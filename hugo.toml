@@ -28,14 +28,20 @@
   pagerSize = 50
 
 [params.lytemint]
-  defaultTheme = "light"
-  showThemeToggle = true
   showReadingTime = true
   showWordCount = true
   showBreadcrumbs = true
   showToc = true
   showChapterNav = true
   inlineCSS = false
+
+  [params.lytemint.logo]
+    src = ""
+    alt = ""
+    width = 0
+    height = 0
+    showTitle = true
+    showMark = true
 
   [params.lytemint.fonts]
     provider = "google"
