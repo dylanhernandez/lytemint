@@ -4,12 +4,11 @@
 
 ## Key Features
 
-- **WCAG AAA Contrast & Archival Themes**: Light (`#FAF9F6`), Sepia (`#F4ECD8`), and Dark (`#141413`) palettes with >= 7:1 body contrast, instant anti-FOUC initialization, and `A-` / `A+` reading font scaling.
-- **Readable Typography**: Merriweather serif (`65ch` measure) for long-form reading paired with native system sans-serif for navigation, metadata, and verse numbers.
+- **WCAG AAA Contrast & Archival Themes**: Light (`#FAF9F6`), Sepia (`#F4ECD8`), and Dark (`#141413`) palettes with >= 7:1 body contrast and instant anti-FOUC initialization.
+- **Readable Typography**: Merriweather serif (`65ch` measure) for long-form reading paired with native system sans-serif for navigation and metadata.
 - **Scripture & Commentary Ready**:
   - Automatic leading `<h1>` hoisting so Markdown files beginning with `# Chapter Title` never produce duplicate `<h1>` elements.
-  - Progressive Paragraph / Verse-by-Verse toggle for standard Markdown scripture (`**¹** ...`) and `{{</* verse */>}}` shortcodes.
-  - Styled scholarly footnotes with `:target` highlighting and sticky chapter outline / jump pills.
+  - Renders Markdown content directly as authored, with styled scholarly footnotes (`:target` highlighting) and sticky chapter outline / jump pills.
 - **100,000+ Page Architecture**:
   - Zero site-wide `.Site.RegularPages` loops inside page templates; book-local chapter navigation (`O(chapters)`).
   - Automatic **Multi-Sitemap Index** (`/sitemap.xml` -> `/sitemaps/<work>.xml`) split by subsection and chunked at `maxUrls` (default `25,000`, capped at `50,000`).

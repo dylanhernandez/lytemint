@@ -30,8 +30,6 @@
 [params.lytemint]
   defaultTheme = "light"
   showThemeToggle = true
-  showFontSizeControls = true
-  showLayoutToggle = true
   showReadingTime = true
   showWordCount = true
   showBreadcrumbs = true

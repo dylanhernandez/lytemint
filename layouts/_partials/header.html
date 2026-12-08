@@ -22,9 +22,6 @@
             </li>
           {{- end -}}
         {{- else -}}
-          <li>
-            <a href="{{ site.Home.RelPermalink }}" class="nav-link"{{ if $page.IsHome }} aria-current="page"{{ end }}>Home</a>
-          </li>
           {{- range site.Sections.ByWeight -}}
             {{- $active := or (eq $page.RelPermalink .RelPermalink) (eq $page.Section .Section) -}}
             <li>
@@ -35,22 +32,13 @@
       </ul>
     </nav>
 
-    {{- if or ($cfg.showThemeToggle | default true) ($cfg.showFontSizeControls | default true) }}
+    {{- if $cfg.showThemeToggle | default true }}
     <div class="utility-controls" role="region" aria-label="Reading display settings">
-      {{- if $cfg.showThemeToggle | default true }}
       <div class="control-group" role="group" aria-label="Color theme">
         <button type="button" class="control-btn" data-theme-set="light" aria-pressed="true" title="Light Archival Paper theme">Light</button>
         <button type="button" class="control-btn" data-theme-set="sepia" aria-pressed="false" title="Warm Parchment Sepia theme">Sepia</button>
         <button type="button" class="control-btn" data-theme-set="dark" aria-pressed="false" title="Night Ink Dark theme">Dark</button>
       </div>
-      {{- end }}
-
-      {{- if $cfg.showFontSizeControls | default true }}
-      <div class="control-group" role="group" aria-label="Reading font size">
-        <button type="button" class="control-btn" id="font-decrease" aria-label="Decrease reading font size" title="Decrease font size">A&minus;</button>
-        <button type="button" class="control-btn" id="font-increase" aria-label="Increase reading font size" title="Increase font size">A+</button>
-      </div>
-      {{- end }}
     </div>
     {{- end }}
   </div>

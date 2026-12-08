@@ -1,9 +1,9 @@
 ---
 title: "Creeds & Confessions"
 linkTitle: "Creeds"
-description: "Ecumenical creeds and historical confessions preserved with archival typography and textual notes."
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt."
 weight: 3
 meta: "Collection 03 · Confessions"
 ---
 
-Historic statements of the Christian faith formatted for careful reading and citation.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce nec tellus sed augue semper porta.

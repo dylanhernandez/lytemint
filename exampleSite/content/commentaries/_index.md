@@ -1,9 +1,9 @@
 ---
 title: "Historical Commentaries"
 linkTitle: "Commentaries"
-description: "Classical expositions and homilies, organized by work, book, and chapter for focused study."
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
 weight: 2
 meta: "Collection 02 · Exegesis"
 ---
 
-Explore public-domain biblical commentaries written across the centuries.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.

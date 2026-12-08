@@ -1,5 +1,4 @@
 {{- $cfg := site.Params.lytemint -}}
-{{- $badges := site.Params.footerBadges | default (slice "Public Domain Architecture" "WCAG AAA Contrast" "Static HTML · Zero Bloat") -}}
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
@@ -17,12 +16,23 @@
         {{- end }}
       </div>
     </div>
-    {{- if $badges }}
-    <div class="footer-badges" aria-label="Standards and licensing">
-      {{- range $badges }}
-      <span class="badge-pill">{{ . }}</span>
-      {{- end }}
-    </div>
-    {{- end }}
+
+    <nav class="footer-nav" aria-label="Footer Navigation">
+      <ul>
+        {{- if site.Menus.main -}}
+          {{- range site.Menus.main -}}
+          <li>
+            <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+          </li>
+          {{- end -}}
+        {{- else -}}
+          {{- range site.Sections.ByWeight -}}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}</a>
+          </li>
+          {{- end -}}
+        {{- end -}}
+      </ul>
+    </nav>
   </div>
 </footer>

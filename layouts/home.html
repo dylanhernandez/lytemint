@@ -10,45 +10,6 @@
   {{- with $lead }}
   <p class="hero-lead">{{ . }}</p>
   {{- end }}
-
-  <form id="quick-jump-form" class="quick-jump-form" role="search" aria-label="Quick passage or collection lookup">
-    <label for="passage-input" class="sr-only">Jump to a collection, work, or passage</label>
-    <input
-      id="passage-input"
-      type="search"
-      class="quick-jump-input"
-      list="passage-suggestions"
-      placeholder="{{ $hero.searchPlaceholder | default "Jump to passage or work (e.g., John 3, Psalms, Matthew Henry)…" }}"
-      autocomplete="off"
-    >
-    <datalist id="passage-suggestions">
-      {{- range .Params.quickLinks -}}
-      <option value="{{ .label }}" data-url="{{ .url | relLangURL }}"></option>
-      {{- end -}}
-      {{- range site.Sections.ByWeight -}}
-      <option value="{{ .LinkTitle | default .Title }}" data-url="{{ .RelPermalink }}"></option>
-        {{- range .Sections.ByWeight -}}
-        <option value="{{ .LinkTitle | default .Title }}" data-url="{{ .RelPermalink }}"></option>
-        {{- end -}}
-      {{- end -}}
-    </datalist>
-    <button type="submit" class="btn-primary">
-      <span>Read Passage</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
-    </button>
-  </form>
-
-  {{- with .Params.quickLinks }}
-  <div class="quick-chips">
-    <span>Quick access:</span>
-    {{- range . }}
-    <a href="{{ .url | relLangURL }}" class="chip-link">{{ .label }}</a>
-    {{- end }}
-  </div>
-  {{- end }}
 </section>
 
 {{- $sections := site.Sections.ByWeight -}}
@@ -56,7 +17,9 @@
 <section class="collections-section" aria-labelledby="collections-heading">
   <div class="section-header">
     <h2 id="collections-heading" class="section-title">{{ .Params.collectionsTitle | default "Curated Collections" }}</h2>
-    <p class="section-subtitle">{{ .Params.collectionsSubtitle | default "Structured for static-site generation (zero database latency)" }}</p>
+    {{- with .Params.collectionsSubtitle }}
+    <p class="section-subtitle">{{ . }}</p>
+    {{- end }}
   </div>
 
   <div class="collections-grid">

@@ -19,9 +19,6 @@
   {{- $bodyContent = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>\s*` "" $rawContent -}}
 {{- end -}}
 
-{{- $isScripture := or (.Params.scripture | default false) (and (ne (.Params.scripture | default true) false) (eq .Section "bible")) -}}
-{{- $showLayoutToggle := and ($cfg.showLayoutToggle | default true) (or $isScripture (.Params.layoutToggle | default false)) -}}
-
 {{- $toc := .TableOfContents -}}
 {{- $hasToc := and ($cfg.showToc | default true) (ne (.Params.toc | default true) false) (gt (len ($toc | plainify | strings.TrimSpace)) 0) -}}
 {{- $siblings := .CurrentSection.RegularPages.ByWeight -}}
@@ -59,13 +56,6 @@
           <span>{{ .WordCount }} words</span>
           {{- end }}
         </div>
-
-        {{- if $showLayoutToggle }}
-        <div class="control-group" role="group" aria-label="Text layout mode">
-          <button type="button" class="control-btn" data-layout-set="paragraph" aria-pressed="true">Paragraph</button>
-          <button type="button" class="control-btn" data-layout-set="verse" aria-pressed="false">Verse-by-Verse</button>
-        </div>
-        {{- end }}
       </div>
     </header>
 
@@ -75,7 +65,7 @@
     </div>
     {{- end }}
 
-    <div id="reading-body" class="reading-body{{ if $isScripture }} scripture-body{{ end }}"{{ if $showLayoutToggle }} data-layout="paragraph"{{ end }}>
+    <div id="reading-body" class="reading-body">
       {{ $bodyContent | safeHTML }}
     </div>
 

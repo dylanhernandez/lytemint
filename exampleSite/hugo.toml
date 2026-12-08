@@ -19,32 +19,25 @@ disableKinds = ["taxonomy", "term"]
 
 [menu]
   [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
     name = "Bible"
     url = "/bible/"
-    weight = 2
+    weight = 1
   [[menu.main]]
     name = "Commentaries"
     url = "/commentaries/"
-    weight = 3
+    weight = 2
   [[menu.main]]
     name = "Creeds"
     url = "/creeds/"
-    weight = 4
+    weight = 3
 
 [params]
-  description = "An ad-free, high-accessibility static digital archive for historical scriptures, patristic writings, and classical commentaries."
-  footerNote = "An open, static-first editorial archive for historical religious texts. Zero tracking, zero advertising, built for WCAG AAA readability."
-  footerBadges = ["CC0 / Public Domain Architecture", "WCAG AAA Contrast", "Static HTML · Zero Bloat"]
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+  footerNote = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
 
   [params.lytemint]
     defaultTheme = "light"
     showThemeToggle = true
-    showFontSizeControls = true
-    showLayoutToggle = true
 
     [params.lytemint.sitemap]
       enableIndex = true
