@@ -1,8 +1,8 @@
 ---
-title: "The Gospel According to John"
-linkTitle: "John"
+title: "Liber Primus"
+linkTitle: "Liber Primus"
 description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-group: "New Testament"
-weight: 43
+group: "Pars Prima"
+weight: 10
 listStyle: "chapters"
 ---

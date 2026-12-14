@@ -645,6 +645,15 @@ button {
   border-top: 1px solid var(--border-hairline);
 }
 
+.archive-list + .book-group,
+.archive-list + .collections-grid,
+.pagination + .book-group,
+.pagination + .collections-grid,
+section[aria-label="Chapters"] + .book-group,
+section[aria-label="Chapters"] + .collections-grid {
+  margin-top: 2.5rem;
+}
+
 .archive-item {
   border-bottom: 1px solid var(--border-hairline);
   padding: 1.25rem 0;
@@ -703,7 +712,7 @@ button {
    ========================================================================== */
 .reading-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   align-items: start;
 }
@@ -718,6 +727,7 @@ button {
 .chapter-article {
   max-width: var(--measure);
   width: 100%;
+  min-width: 0;
 }
 
 .chapter-header {
@@ -884,6 +894,17 @@ button {
   margin: 2rem 0;
 }
 
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+}
+
 .reading-body table {
   width: 100%;
   border-collapse: collapse;
@@ -892,16 +913,38 @@ button {
   font-size: 0.9rem;
 }
 
+.reading-body .table-wrap table {
+  margin: 0;
+}
+
 .reading-body th,
 .reading-body td {
   text-align: left;
+  vertical-align: top;
   padding: 0.625rem 0.75rem;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .reading-body th {
   font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--bg-surface);
   border-bottom: 2px solid var(--border-strong);
+}
+
+.reading-body .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 40rem) {
+  .reading-body table {
+    font-size: 0.84rem;
+  }
+
+  .reading-body th,
+  .reading-body td {
+    padding: 0.5rem 0.625rem;
+  }
 }
 
 .reading-body code {
@@ -1307,5 +1350,10 @@ button {
 
   .chapter-article {
     max-width: 100%;
+  }
+
+  .table-wrap {
+    overflow: visible;
+    border: 0;
   }
 }

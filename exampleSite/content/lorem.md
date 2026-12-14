@@ -1,6 +1,7 @@
 ---
-title: "About"
-description: "About LyteMint, a minimal, accessible Hugo theme for digital archives and long-form reading."
+title: "Lorem Ipsum"
+linkTitle: "Lorem"
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 toc: false
 ---
 

@@ -34,66 +34,9 @@
 </div>
 {{- end }}
 
-{{- $subSections := .Sections.ByWeight -}}
-{{- if gt (len $subSections) 0 -}}
-  {{- $hasGrandchildren := false -}}
-  {{- range $subSections -}}
-    {{- if gt (len .Sections) 0 -}}
-      {{- $hasGrandchildren = true -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- if or $hasGrandchildren (eq .Params.listStyle "cards") }}
-  <div class="collections-grid">
-    {{- range $subSections }}
-    <article class="collection-card">
-      {{- with .Params.year }}
-      <p class="card-meta">{{ . }}</p>
-      {{- end }}
-      <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{- with .Description }}
-      <p class="card-desc">{{ . }}</p>
-      {{- end }}
-      <a href="{{ .RelPermalink }}" class="card-action">
-        <span>Open {{ .LinkTitle | default .Title }}</span>
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-    </article>
-    {{- end }}
-  </div>
-  {{- else -}}
-    {{- $groups := slice -}}
-    {{- range $subSections -}}
-      {{- $g := .Params.group | default "" -}}
-      {{- if not (in $groups $g) -}}
-        {{- $groups = $groups | append $g -}}
-      {{- end -}}
-    {{- end -}}
-
-    {{- range $g := $groups }}
-    <section class="book-group">
-      {{- if ne $g "" }}
-      <h2 class="book-group-title">{{ $g }}</h2>
-      {{- end }}
-      <div class="book-grid">
-        {{- range $subSections -}}
-          {{- if eq (.Params.group | default "") $g -}}
-            {{- $count := len .RegularPages -}}
-        <a href="{{ .RelPermalink }}" class="book-card">
-          <span class="book-card-title">{{ .LinkTitle | default .Title }}</span>
-          {{- if gt $count 0 }}
-          <span class="book-card-count">{{ $count }} {{ cond (eq $count 1) "ch." "chs." }}</span>
-          {{- end }}
-        </a>
-          {{- end -}}
-        {{- end }}
-      </div>
-    </section>
-    {{- end }}
-  {{- end -}}
-{{- end -}}
-
-{{- $pages := .RegularPages.ByWeight -}}
+{{- $allRegular := .RegularPages.ByWeight -}}
+{{- $groupedPages := where (where $allRegular "Params.group" "!=" nil) "Params.group" "!=" "" -}}
+{{- $pages := $allRegular | complement $groupedPages -}}
 {{- if gt (len $pages) 0 -}}
   {{- $first := index $pages 0 -}}
   {{- $isChapters := or (eq .Params.listStyle "chapters") (and (or (eq .Section "bible") (eq .Section "commentaries")) (le (len ($first.LinkTitle | default $first.Title)) 4)) -}}
@@ -123,6 +66,69 @@
       {{- end }}
     </ul>
     {{- partial "pagination.html" . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $subSections := .Sections.ByWeight -}}
+{{- $bookItems := .Pages.ByWeight | complement $pages -}}
+{{- if gt (len $bookItems) 0 -}}
+  {{- $hasGrandchildren := false -}}
+  {{- range $subSections -}}
+    {{- if gt (len .Sections) 0 -}}
+      {{- $hasGrandchildren = true -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if and (gt (len $subSections) 0) (or $hasGrandchildren (eq .Params.listStyle "cards")) }}
+  <div class="collections-grid">
+    {{- range $subSections }}
+    <article class="collection-card">
+      {{- with .Params.year }}
+      <p class="card-meta">{{ . }}</p>
+      {{- end }}
+      <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{- with .Description }}
+      <p class="card-desc">{{ . }}</p>
+      {{- end }}
+      <a href="{{ .RelPermalink }}" class="card-action">
+        <span>Open {{ .LinkTitle | default .Title }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else -}}
+    {{- $groups := slice -}}
+    {{- range $bookItems -}}
+      {{- $g := .Params.group | default "" -}}
+      {{- if not (in $groups $g) -}}
+        {{- $groups = $groups | append $g -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $g := $groups }}
+    <section class="book-group">
+      {{- if ne $g "" }}
+      <h2 class="book-group-title">{{ $g }}</h2>
+      {{- end }}
+      <div class="book-grid">
+        {{- range $bookItems -}}
+          {{- if eq (.Params.group | default "") $g -}}
+            {{- $count := 0 -}}
+            {{- if .IsSection -}}
+              {{- $count = len .RegularPages -}}
+            {{- end -}}
+        <a href="{{ .RelPermalink }}" class="book-card">
+          <span class="book-card-title">{{ .LinkTitle | default .Title }}</span>
+          {{- if gt $count 0 }}
+          <span class="book-card-count">{{ $count }}</span>
+          {{- end }}
+        </a>
+          {{- end -}}
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
   {{- end -}}
 {{- end -}}
 {{- end -}}

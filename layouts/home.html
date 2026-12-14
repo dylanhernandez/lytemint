@@ -37,7 +37,7 @@
       {{- end -}}
       {{- if gt (len $children) 0 }}
       <ul class="card-list">
-        {{- range first 5 $children }}
+        {{- range first 3 $children }}
         <li>
           <a href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}</a>
           {{- with .Params.year }}

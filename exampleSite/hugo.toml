@@ -1,10 +1,12 @@
 baseURL = "https://example.org/"
 locale = "en-us"
-title = "LyteMint"
+title = "Lorem Ipsum"
+themesDir = "../.."
 theme = "lytemint"
 enableRobotsTXT = true
 
 disableKinds = ["taxonomy", "term"]
+ignoreFiles = ['(?i)README\.md$', '(?i)LICENSE$']
 
 [outputFormats.LLMS]
   mediaType = "text/plain"
@@ -19,11 +21,11 @@ disableKinds = ["taxonomy", "term"]
 
 [menu]
   [[menu.main]]
-    name = "About"
-    url = "/about/"
+    name = "Lorem"
+    url = "/lorem/"
     weight = 1
   [[menu.main]]
-    name = "Collections"
+    name = "Collectiones"
     url = "/#collections"
     weight = 2
 
@@ -32,10 +34,13 @@ disableKinds = ["taxonomy", "term"]
   footerNote = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
 
   [params.lytemint]
+    breadcrumbHomeLabel = "Domus"
+    breadcrumbCollectionsLabel = "Collectiones"
+
     [params.lytemint.logo]
-      src = "" # set to an asset path or URL to display an image logo
+      src = ""
       showTitle = true
-      showMark = false
+      showMark = true
 
     [params.lytemint.sitemap]
       enableIndex = true

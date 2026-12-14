@@ -23,7 +23,11 @@
 {{- $hasToc := and ($cfg.showToc | default true) (ne (.Params.toc | default true) false) (gt (len ($toc | plainify | strings.TrimSpace)) 0) -}}
 {{- $siblings := .CurrentSection.RegularPages.ByWeight -}}
 {{- $showSiblingPills := and (gt (len $siblings) 1) (le (len $siblings) 150) -}}
-{{- $hasSidebar := or $hasToc $showSiblingPills .Params.edition .Params.author .Params.year .Params.license -}}
+{{- $license := "" -}}
+{{- with .Params.license -}}
+  {{- $license = strings.TrimSpace (string .) -}}
+{{- end -}}
+{{- $hasSidebar := or $hasToc $showSiblingPills .Params.edition .Params.author .Params.year $license -}}
 
 {{- $badge := .Params.edition -}}
 {{- if not $badge -}}
@@ -94,7 +98,7 @@
     </div>
     {{- end }}
 
-    {{- if or .Section $badge .Params.author .Params.year .Params.license }}
+    {{- if or .Section $badge .Params.author .Params.year $license }}
     <div class="sidebar-block">
       <h2 class="sidebar-heading">Edition Details</h2>
       <dl class="sidebar-meta-list">
@@ -114,7 +118,7 @@
         <dt>Date / Edition</dt>
         <dd>{{ . }}</dd>
         {{- end }}
-        {{- with .Params.license }}
+        {{- with $license }}
         <dt>License</dt>
         <dd>{{ . }}</dd>
         {{- end }}
