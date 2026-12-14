@@ -1,38 +1,83 @@
 {{- $cfg := site.Params.lytemint -}}
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <p class="footer-brand">{{ site.Title }}</p>
-      {{- with site.Params.footerNote | default site.Params.description }}
-      <p class="footer-desc">{{ . }}</p>
-      {{- end }}
-      <div class="footer-links">
-        <a href="{{ "sitemap.xml" | relURL }}">Sitemap Index</a>
-        {{- if $cfg.ai.enableLlmsTxt | default true }}
-        <a href="{{ "llms.txt" | relURL }}">llms.txt</a>
-        {{- end }}
-        {{- with site.Copyright }}
-        <span>{{ . }}</span>
-        {{- end }}
-      </div>
-    </div>
+{{- $secDir := "" -}}
+{{- with index $cfg "secondary-footer-nav" -}}
+  {{- $secDir = strings.TrimSpace (string .) -}}
+{{- else with $cfg.secondaryFooterNav -}}
+  {{- $secDir = strings.TrimSpace (string .) -}}
+{{- end -}}
 
-    <nav class="footer-nav" aria-label="Footer Navigation">
-      <ul>
-        {{- if site.Menus.main -}}
-          {{- range site.Menus.main -}}
-          <li>
-            <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
-          </li>
+{{- $secondaryItems := slice -}}
+{{- if ne $secDir "" -}}
+  {{- $norm := strings.Trim $secDir "/" -}}
+  {{- if strings.HasPrefix $norm "content/" -}}
+    {{- $norm = strings.TrimPrefix "content/" $norm -}}
+  {{- end -}}
+  {{- $collectionsLabel := lower ($cfg.breadcrumbCollectionsLabel | default "Collections") -}}
+  {{- if or (eq $norm "") (eq $norm ".") (eq $norm "content") -}}
+    {{- if site.Menus.main -}}
+      {{- $secondaryItems = site.Sections.ByWeight -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with site.GetPage $norm -}}
+      {{- if .IsSection -}}
+        {{- $secondaryItems = .Sections.ByWeight -}}
+      {{- end -}}
+    {{- else -}}
+      {{- if and site.Menus.main (or (eq (lower $norm) "collections") (eq (lower $norm) $collectionsLabel)) -}}
+        {{- $secondaryItems = site.Sections.ByWeight -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">{{ site.Title }}</p>
+        {{- with site.Params.footerNote | default site.Params.description }}
+        <p class="footer-desc">{{ . }}</p>
+        {{- end }}
+        <div class="footer-links">
+          <a href="{{ "sitemap.xml" | relURL }}">Sitemap Index</a>
+          {{- if $cfg.ai.enableLlmsTxt | default true }}
+          <a href="{{ "llms.txt" | relURL }}">llms.txt</a>
+          {{- end }}
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <ul class="footer-nav-list">
+          {{- if site.Menus.main -}}
+            {{- range site.Menus.main -}}
+            <li>
+              <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+            </li>
+            {{- end -}}
+          {{- else -}}
+            {{- range site.Sections.ByWeight -}}
+            <li>
+              <a href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}</a>
+            </li>
+            {{- end -}}
           {{- end -}}
-        {{- else -}}
-          {{- range site.Sections.ByWeight -}}
+        </ul>
+        {{- if gt (len $secondaryItems) 0 }}
+        <ul class="footer-nav-list footer-nav-list--secondary">
+          {{- range $secondaryItems }}
           <li>
             <a href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}</a>
           </li>
-          {{- end -}}
-        {{- end -}}
-      </ul>
-    </nav>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </nav>
+    </div>
+
+    {{- with site.Copyright }}
+    <div class="footer-copyright">
+      <p>{{ . | markdownify }}</p>
+    </div>
+    {{- end }}
   </div>
 </footer>

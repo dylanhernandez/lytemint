@@ -3,6 +3,7 @@ locale = "en-us"
 title = "Lorem Ipsum"
 themesDir = "../.."
 theme = "lytemint"
+copyright = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 enableRobotsTXT = true
 
 disableKinds = ["taxonomy", "term"]
@@ -36,6 +37,7 @@ ignoreFiles = ['(?i)README\.md$', '(?i)LICENSE$']
   [params.lytemint]
     breadcrumbHomeLabel = "Domus"
     breadcrumbCollectionsLabel = "Collectiones"
+    secondary-footer-nav = "collections"
 
     [params.lytemint.logo]
       src = ""

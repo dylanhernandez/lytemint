@@ -39,6 +39,7 @@
   showToc = true
   showChapterNav = true
   inlineCSS = false
+  secondary-footer-nav = ""
 
   [params.lytemint.logo]
     src = ""

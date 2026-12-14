@@ -49,4 +49,4 @@ hugo --source exampleSite --themesDir ../..
 
 ## Configuration
 
-See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `inlineCSS`, `logo` (`src`, `alt`, `width`, `height`, `showTitle`, `showMark`), `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.
+See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `inlineCSS`, `secondary-footer-nav`, `logo` (`src`, `alt`, `width`, `height`, `showTitle`, `showMark`), `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.
