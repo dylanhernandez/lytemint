@@ -22,7 +22,11 @@
 {{- $toc := .TableOfContents -}}
 {{- $hasToc := and ($cfg.showToc | default true) (ne (.Params.toc | default true) false) (gt (len ($toc | plainify | strings.TrimSpace)) 0) -}}
 {{- $siblings := .CurrentSection.RegularPages.ByWeight -}}
-{{- $showSiblingPills := and (gt (len $siblings) 1) (le (len $siblings) 150) -}}
+{{- $maxPills := 160 -}}
+{{- if ne $cfg.maxSiblingPills nil -}}
+  {{- $maxPills = int $cfg.maxSiblingPills -}}
+{{- end -}}
+{{- $showSiblingPills := and (gt (len $siblings) 1) (le (len $siblings) $maxPills) -}}
 {{- $license := "" -}}
 {{- with .Params.license -}}
   {{- $license = strings.TrimSpace (string .) -}}

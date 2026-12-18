@@ -38,6 +38,7 @@
   showBreadcrumbs = true
   showToc = true
   showChapterNav = true
+  maxSiblingPills = 160
   inlineCSS = false
   secondary-footer-nav = ""
 

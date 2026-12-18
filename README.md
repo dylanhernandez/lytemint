@@ -1,6 +1,6 @@
-# Lytemint
+# LyteMint
 
-**Lytemint** is a minimal, high-accessibility Hugo theme built for large static archives of historical works, scriptures, and commentaries (100,000+ pages).
+**LyteMint** is a minimal, high-accessibility Hugo theme built for large static archives of historical works, scriptures, and commentaries (100,000+ pages).
 
 ## Key Features
 
@@ -49,4 +49,4 @@ hugo --source exampleSite --themesDir ../..
 
 ## Configuration
 
-See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `inlineCSS`, `secondary-footer-nav`, `logo` (`src`, `alt`, `width`, `height`, `showTitle`, `showMark`), `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.
+See `hugo.toml` and `exampleSite/hugo.toml` for all `[params.lytemint]` options including `maxSiblingPills`, `inlineCSS`, `secondary-footer-nav`, `logo` (`src`, `alt`, `width`, `height`, `showTitle`, `showMark`), `fonts.provider`, `sitemap.maxUrls`, `sitemap.splitBySubsection`, and `ai.enableLlmsTxt`.
